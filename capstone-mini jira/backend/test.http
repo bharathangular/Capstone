@@ -1,0 +1,99 @@
+### Signup
+POST http://localhost:3000/api/auth/signup
+Content-Type: application/json
+
+{
+  "name": "test123456",
+  "email": "test12345@test.com",
+  "password": "123456"
+}
+
+### Login
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "bharath@test.com",
+  "password": "123456"
+}
+
+### Protected Route
+GET http://localhost:3000/api/test/protected
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ZmFlMDgzNzBkY2ZiNTFlN2FjNmFjNSIsInJvbGUiOiJtZW1iZXIiLCJpYXQiOjE3NzgwNDk1NzYsImV4cCI6MTc3ODEzNTk3Nn0.1g1bwMlLKVmylhSnMS1sA56grAa4r0sXPeYFQNLfW20
+
+### Admin Route
+GET http://localhost:3000/api/test/admin-only
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ZjkxMzBkNzNlYjVkMTUxNjg5MDk0MiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc3ODA0OTcxOSwiZXhwIjoxNzc4MTM2MTE5fQ.QLIRdA30B9WN_BM1GbP34INin7Qp85Cts6ZlqfLwouU
+
+
+
+### Approve User
+PATCH http://localhost:3000/api/admin/approve-user/69fae31370dcfb51e7ac6ac6
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ZmFjNzllNzQ4ZDYzZWExN2NiNGRmYiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc3ODA0NDMzMywiZXhwIjoxNzc4MTMwNzMzfQ.1vjJwkCtkqOm5xQu1f4O69n7VBsSLbgK1npYMhfIgzM
+
+### Get Profile
+GET http://localhost:3000/api/user/profile
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ZjkxMzBkNzNlYjVkMTUxNjg5MDk0MiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc3NzkzOTI3NSwiZXhwIjoxNzc4MDI1Njc1fQ.1qnjIdgcKuwKWOfzer6ZbHj5SpAmWhr2CtBb7j5JVfg
+
+### Update Profile
+PATCH http://localhost:3000/api/user/profile
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ZjkxMzBkNzNlYjVkMTUxNjg5MDk0MiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc3NzkzOTI3NSwiZXhwIjoxNzc4MDI1Njc1fQ.1qnjIdgcKuwKWOfzer6ZbHj5SpAmWhr2CtBb7j5JVfg
+Content-Type: application/json
+
+{
+  "name": "Bharath Updated"
+}
+
+### Create Project
+POST http://localhost:3000/api/projects
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ZmFjNzllNzQ4ZDYzZWExN2NiNGRmYiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc3ODA0NDYwNSwiZXhwIjoxNzc4MTMxMDA1fQ.92kcu8eqCL0hlYgcYZaEsfIukVdnZbcVqAg-SRLxcDc
+
+{
+  "name": "Veg kart",
+  "description": "Online veggies shopping platform"
+}
+
+### Add Member to Project
+POST http://localhost:3000/api/projects/69f93b542ee90ffb038d6ac1/add-member
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ZjkxMzBkNzNlYjVkMTUxNjg5MDk0MiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc3NzkzOTI3NSwiZXhwIjoxNzc4MDI1Njc1fQ.1qnjIdgcKuwKWOfzer6ZbHj5SpAmWhr2CtBb7j5JVfg
+
+{
+  "userId": "69f93e652ee90ffb038d6ac2"
+}
+
+### Create Task
+POST http://localhost:3000/api/tasks
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ZjkxMzBkNzNlYjVkMTUxNjg5MDk0MiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc3NzkzOTI3NSwiZXhwIjoxNzc4MDI1Njc1fQ.1qnjIdgcKuwKWOfzer6ZbHj5SpAmWhr2CtBb7j5JVfg
+
+{
+  "title": "Build Login Page",
+  "description": "Create UI and connect API",
+  "projectId": "69f938fbc6b4e90936632038",
+  "assignedTo": "69f93e652ee90ffb038d6ac2"
+}
+
+### Get Tasks by Project
+GET http://localhost:3000/api/tasks/project/69f93b542ee90ffb038d6ac1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ZjkxMzBkNzNlYjVkMTUxNjg5MDk0MiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc3NzkzOTI3NSwiZXhwIjoxNzc4MDI1Njc1fQ.1qnjIdgcKuwKWOfzer6ZbHj5SpAmWhr2CtBb7j5JVfg
+
+### Update Task Status
+PATCH http://localhost:3000/api/tasks/69f940a85de419d1699954a4/status
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ZjkxMzBkNzNlYjVkMTUxNjg5MDk0MiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc3NzkzOTI3NSwiZXhwIjoxNzc4MDI1Njc1fQ.1qnjIdgcKuwKWOfzer6ZbHj5SpAmWhr2CtBb7j5JVfg
+
+
+{
+  "status": "done"
+}
+
+### Assign Task
+PATCH http://localhost:3000/api/tasks/69f940a85de419d1699954a4/assign
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ZjkxMzBkNzNlYjVkMTUxNjg5MDk0MiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc3NzkzOTI3NSwiZXhwIjoxNzc4MDI1Njc1fQ.1qnjIdgcKuwKWOfzer6ZbHj5SpAmWhr2CtBb7j5JVfg
+
+{
+  "userId": "69f9130d73eb5d1516890942"
+}
